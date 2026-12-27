@@ -1,9 +1,9 @@
 " Vim indent file
-" Language:      Perl 5
+" Language:      Perl
 " Maintainer:    vim-perl <vim-perl@googlegroups.com>
-" Homepage:      http://github.com/vim-perl/vim-perl
-" Bugs/requests: http://github.com/vim-perl/vim-perl/issues
-" License: Vim License (see :help license)
+" Homepage:      https://github.com/vim-perl/vim-perl
+" Bugs/requests: https://github.com/vim-perl/vim-perl/issues
+" License:       Vim License (see :help license)
 " Last Change:   {{LAST_CHANGE}}
 
 " Suggestions and improvements by :
@@ -35,6 +35,8 @@ setlocal indentkeys+=0=,0),0],0=or,0=and
 if !b:indent_use_syntax
     setlocal indentkeys+=0=EO
 endif
+
+let b:undo_indent = "setl inde< indk<"
 
 let s:cpo_save = &cpo
 set cpo-=C
@@ -131,6 +133,7 @@ function! GetPerlIndent()
                         \ || synid == "perlHereDoc"
                         \ || synid == "perlBraces"
                         \ || synid == "perlStatementIndirObj"
+                        \ || synid == "perlSubDeclaration"
                         \ || synid =~ "^perlFiledescStatement"
                         \ || synid =~ '^perl\(Sub\|Block\|Package\)Fold'
                 let brace = strpart(line, bracepos, 1)
